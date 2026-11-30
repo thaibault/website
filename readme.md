@@ -342,6 +342,12 @@ The state of this website and of all my published projects:
 
 [![Open in GitHub Codespaces](https://img.shields.io/badge/Open_in-GitHub_Codespaces-24292f?style=for-the-badge&logo=github)](https://codespaces.new/thaibault/legal-notes)
 
+### maintenancewebsite
+
+[![website](https://img.shields.io/website-up-down-green-red/https/tsickert.com/maintenancewebsite.svg?label=website&style=for-the-badge)](https://tsickert.com/maintenancewebsite)
+
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_in-GitHub_Codespaces-24292f?style=for-the-badge&logo=github)](https://codespaces.new/thaibault/maintenancewebsite)
+
 ### nginx-web-node-plugin
 
 [![npm](https://img.shields.io/npm/v/nginxwebnodeplugin?color=%23d55e5d&label=npm%20package%20version&logoColor=%23d55e5d&style=for-the-badge)](https://www.npmjs.com/package/nginx-web-node-plugin)
