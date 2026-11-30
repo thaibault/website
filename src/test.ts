@@ -74,6 +74,12 @@ describe('HomePage', (): void => {
     })
     /// endregion
     /// region applyGreeting
+    /**
+     * Creates a headline dom node with optional time based greetings.
+     * @param timeBased - Serialized greetings to set as "data-timebased"
+     * attribute.
+     * @returns Created dom node.
+     */
     const createGreetingHeadline = (timeBased?: string): HTMLElement => {
         const domNode = document.createElement('h1')
         domNode.innerHTML = 'initial'
@@ -125,11 +131,19 @@ describe('HomePage', (): void => {
     })
     /// endregion
     /// region switchLanguageButton
+    /**
+     * Creates an internationalization component mock with given switch
+     * buttons.
+     * @param domNodes - Language switch buttons.
+     * @param selection - Selectable languages.
+     * @returns Created mock.
+     */
     const createLanguageComponent = (
-        domNodes: Array<HTMLElement>
+        domNodes: Array<HTMLElement>,
+        selection: Array<string> = ['enUS', 'deDE']
     ): WebInternationalization => ({
         switchLanguageButtonDomNodes: domNodes,
-        options: {selection: ['enUS', 'deDE']}
+        options: {selection}
     }) as unknown as WebInternationalization
     test.each([
         ['deDE', '#lang-enUS', 'en'],
@@ -142,6 +156,25 @@ describe('HomePage', (): void => {
 
             root.switchLanguageButton(
                 newLanguage, createLanguageComponent([domNode])
+            )
+
+            expect(domNode.getAttribute('href')).toStrictEqual(expectedHref)
+            expect(domNode.innerText).toStrictEqual(expectedText)
+        }
+    )
+    test.each([
+        ['enUS', '#lang-deDE', 'de'],
+        ['deDE', '#lang-frFR', 'fr'],
+        ['frFR', '#lang-enUS', 'en']
+    ])(
+        'switchLanguageButton to %p cycles through three languages',
+        (newLanguage, expectedHref, expectedText) => {
+            const domNode = document.createElement('a')
+            domNode.setAttribute('href', '#lang-enUS')
+
+            root.switchLanguageButton(
+                newLanguage,
+                createLanguageComponent([domNode], ['enUS', 'deDE', 'frFR'])
             )
 
             expect(domNode.getAttribute('href')).toStrictEqual(expectedHref)

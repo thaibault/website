@@ -448,6 +448,11 @@ export class HomePage<
         this.waveSurferInstances = []
     }
     /// endregion
+    /**
+     * Grabs all needed dom nodes (header, navigation, language switches,
+     * swipers, sections, greeting headlines, project cards and wave surfer
+     * nodes) from the host dom node.
+     */
     grabDomNodes() {
         this.headerDomNode =
             this.hostDomNode.querySelector(this.options.selectors.header)
@@ -481,6 +486,10 @@ export class HomePage<
             this.options.selectors.waveSurfer
         )
     }
+    /**
+     * Initializes the main swiper which scrolls to top on slide changes and
+     * keeps its size updated on window resizes.
+     */
     initializeMainSwiper() {
         if (this.mainSwiperDomNode)
             this.mainSwiperInstance = new Swiper(
@@ -546,6 +555,12 @@ export class HomePage<
         ))
             return
 
+        /**
+         * Determines the rotating border animation of given project card's
+         * "before" pseudo element.
+         * @param domNode - Project card to search in.
+         * @returns Found animation or undefined.
+         */
         const determineAnimation = (
             domNode: HTMLElement
         ): Animation | undefined =>
@@ -565,6 +580,12 @@ export class HomePage<
         if (!Array.from(this.projectCardDomNodes).some(determineAnimation))
             return
 
+        /**
+         * Sets given playback rate on the border animation of given project
+         * card.
+         * @param domNode - Project card.
+         * @param playbackRate - Playback rate to apply.
+         */
         const updatePlaybackRate = (
             domNode: HTMLElement, playbackRate: number
         ) => {
@@ -603,6 +624,11 @@ export class HomePage<
             )
         }
     }
+    /**
+     * Applies project card interactions. Speeds up the border effect on hover
+     * and initializes project swipers which are updated on loaded images and
+     * window resizes.
+     */
     applyProjectCardInteractions() {
         this.applyProjectCardBorderEffectSpeedUp()
 
@@ -720,6 +746,10 @@ export class HomePage<
             )
         */
     }
+    /**
+     * Replaces greeting headlines with a time based greeting chosen by the
+     * current hour from their "data-timebased" attribute.
+     */
     applyGreeting() {
         if (!this.greetingHeadlineDomNodes?.length)
             return
@@ -737,25 +767,38 @@ export class HomePage<
             }
         }
     }
+    /**
+     * Updates all language switch buttons to refer to (and label) the language
+     * following given new one in the list of selectable languages. This way
+     * repeatedly clicking a button cycles through all languages.
+     * @param newLanguage - Newly selected language.
+     * @param languageComponentInstance - Internationalization component
+     * holding the switch buttons and selectable languages.
+     */
     switchLanguageButton(
         newLanguage: string, languageComponentInstance: WebInternationalization
     ) {
+        const languages = languageComponentInstance.options.selection
+        const language = languages[
+            (languages.indexOf(newLanguage) + 1) % languages.length
+        ]
+
+        if (!language || language === newLanguage)
+            return
+
         for (
             const domNode of
             languageComponentInstance.switchLanguageButtonDomNodes ||
             []
-        )
-            for (const language of languageComponentInstance.options.selection)
-                if (language !== newLanguage) {
-                    const url = domNode.getAttribute('href')
-                    if (url) {
-                        domNode.setAttribute(
-                            'href',
-                            url.replace(/^(#lang-).+$/, `$1${language}`)
-                        )
-                        domNode.innerText = language.substr(0, 2)
-                    }
-                }
+        ) {
+            const url = domNode.getAttribute('href')
+            if (url) {
+                domNode.setAttribute(
+                    'href', url.replace(/^(#lang-).+$/, `$1${language}`)
+                )
+                domNode.innerText = language.substr(0, 2)
+            }
+        }
     }
     /**
      * Synchronizes the consent manager with the website wide selected
