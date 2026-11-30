@@ -796,7 +796,7 @@ export class HomePage<
                 domNode.setAttribute(
                     'href', url.replace(/^(#lang-).+$/, `$1${language}`)
                 )
-                domNode.innerText = language.substr(0, 2)
+                domNode.innerText = language.slice(0, 2)
             }
         }
     }
