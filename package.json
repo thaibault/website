@@ -93,7 +93,7 @@
     "wavesurfer.js": "^8.1.1",
     "web-component-wrapper": "^0.0.625",
     "web-internationalization": "^2.0.61",
-    "weboptimizer": "^4.0.128",
+    "weboptimizer": "^4.0.129",
     "webpack-dev-server": "^6.1.0",
     "website-utilities": "^1.0.489"
   },
